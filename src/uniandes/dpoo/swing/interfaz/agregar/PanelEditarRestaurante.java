@@ -1,6 +1,5 @@
 package uniandes.dpoo.swing.interfaz.agregar;
 
-import java.awt.FlowLayout;
 import java.awt.GridLayout;
 
 import javax.swing.JComboBox;
@@ -30,16 +29,41 @@ public class PanelEditarRestaurante extends JPanel
     {
         // Crea el campo para el nombre con una etiqueta al frente
         // TODO completar
-
+    	this.setLayout(new GridLayout(3, 1));
+    	JPanel pNombre = new JPanel();
+    	JLabel lblNombre = new JLabel("Nombre: ");
+    	pNombre.setLayout(new GridLayout(1, 2));
+    	txtNombre = new JTextField();
+    	pNombre.add(lblNombre);
+    	pNombre.add(txtNombre);
         // Crea el selector para la calificación con una etiqueta al frente
         // TODO completar
-
+    	JPanel pCalificacion = new JPanel();
+    	JLabel lblCalificacion = new JLabel("Calificacion: ");
+    	pCalificacion.setLayout(new GridLayout(1, 2));
+    	cbbCalificacion = new JComboBox<String>();
+    	cbbCalificacion.addItem("1");
+    	cbbCalificacion.addItem("2");
+    	cbbCalificacion.addItem("3");
+    	cbbCalificacion.addItem("4");
+    	cbbCalificacion.addItem("5");
+    	pCalificacion.add(lblCalificacion);
+    	pCalificacion.add(cbbCalificacion);
         // Crea el selector para indicar si ya ha sido visitado, con una etiqueta al frente
         // TODO completar
-
+    	JPanel pVisitado = new JPanel();
+    	JLabel lblVisitado = new JLabel("Visitado: ");
+    	pVisitado.setLayout(new GridLayout(1, 2));
+    	cbbVisitado = new JComboBox<>();
+    	cbbVisitado.addItem("Sí");
+    	cbbVisitado.addItem("No");
+    	pVisitado.add(lblVisitado);
+    	pVisitado.add(cbbVisitado);
         // Agregar todos los elementos al panel
         // TODO completar
-
+    	this.add(pNombre);
+    	this.add(pCalificacion);
+    	this.add(pVisitado);
     }
 
     /**
@@ -49,7 +73,8 @@ public class PanelEditarRestaurante extends JPanel
     public boolean getVisitado( )
     {
         // TODO completar
-        return false;
+    	String fueVisitado = (String) cbbVisitado.getSelectedItem();
+        return fueVisitado.equals("Sí");
     }
 
     /**
@@ -69,6 +94,6 @@ public class PanelEditarRestaurante extends JPanel
     public String getNombre( )
     {
         // TODO completar
-        return "";
+        return txtNombre.getText();
     }
 }

@@ -1,6 +1,6 @@
 package uniandes.dpoo.swing.interfaz.principal;
 
-import java.awt.FlowLayout;
+import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
 import javax.swing.ImageIcon;
@@ -32,15 +32,28 @@ public class PanelDetallesRestaurante extends JPanel
     {
         // Configura la etiqueta para el nombre
         // TODO completar el constructor
-
+    	setLayout(new GridLayout());
+    	JLabel nombreTemp = new JLabel("Nombre: ");
+    	labNombre = new JLabel();
         // Configura la etiqueta para la calificación
         // TODO completar el constructor
-
+    	JLabel calificacionTemp = new JLabel("Calificación: ");
+    	labCalificacion = new JLabel();
         // Configura el checkbox para indicar si ya se visitaó o no el restaurante
         // TODO completar el constructor
-
+    	JLabel visitadoTemp = new JLabel("Visitado: ");
+    	chkVisitado = new JCheckBox();
         // Organiza los elementos en la venta
         // TODO completar el constructor
+    	JPanel panel = new JPanel();
+    	panel.setLayout(new GridLayout(3, 2));
+    	panel.add(nombreTemp, BorderLayout.EAST);
+    	panel.add(labNombre);
+    	panel.add(calificacionTemp, BorderLayout.EAST);
+    	panel.add(labCalificacion);
+    	panel.add(visitadoTemp, BorderLayout.EAST);
+    	panel.add(chkVisitado);
+    	add(panel);
     }
 
     /**
@@ -52,6 +65,9 @@ public class PanelDetallesRestaurante extends JPanel
     private void actualizarRestaurante( String nombre, int calificacion, boolean visitado )
     {
      // TODO completar actualizarRestaurante
+    	labNombre.setText(nombre);
+    	labCalificacion.setIcon(buscarIconoCalificacion(calificacion));
+    	chkVisitado.setSelected(visitado);
     }
 
     /**
@@ -60,7 +76,15 @@ public class PanelDetallesRestaurante extends JPanel
      */
     public void actualizarRestaurante( Restaurante r )
     {
-        this.actualizarRestaurante( r.getNombre( ), r.getCalificacion( ), r.isVisitado( ) );
+        // Evitar NullPointerException: si r es null, limpiamos los campos
+        if( r == null )
+        {
+            this.actualizarRestaurante("", 0, false );
+        }
+        else
+        {
+            this.actualizarRestaurante( r.getNombre( ), r.getCalificacion( ), r.isVisitado( ) );
+        }
     }
 
     /**
@@ -70,6 +94,11 @@ public class PanelDetallesRestaurante extends JPanel
      */
     private ImageIcon buscarIconoCalificacion( int calificacion )
     {
+        // Si la calificación no está en el rango esperado, no mostrar icono
+        if( calificacion < 1 || calificacion > 5 )
+        {
+            return null;
+        }
         String imagen = "./imagenes/stars" + calificacion + ".png";
         return new ImageIcon( imagen );
     }

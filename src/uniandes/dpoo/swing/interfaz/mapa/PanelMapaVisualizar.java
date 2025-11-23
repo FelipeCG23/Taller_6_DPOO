@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.util.HashMap;
 import java.util.List;
 
 import javax.swing.ImageIcon;
@@ -33,6 +34,14 @@ public class PanelMapaVisualizar extends JPanel
         add( labMapa, BorderLayout.CENTER );
     }
 
+    public HashMap<String, int[]> getPos() {
+    	HashMap<String, int[]> pos = new HashMap<>();
+    	for(Restaurante rest : restaurantes) {
+    		pos.put(rest.getNombre(), new int[] {rest.getX(), rest.getY()});
+    	}
+    	return pos;
+    }
+    
     @Override
     public void paint( Graphics g )
     {
@@ -40,6 +49,19 @@ public class PanelMapaVisualizar extends JPanel
         Graphics2D g2d = ( Graphics2D )g;
 
      // TODO completar y hacer que se vean los nombres de todos los restaurantes en el mapa
+        if(restaurantes != null ) {
+        	HashMap<String, int[]> pos = getPos();
+        	for(Restaurante rest : restaurantes) {
+        		int[] posiciones = pos.get(rest.getNombre());
+        		g2d.fillOval(posiciones[0] - 3, posiciones[1] - 3, 7, 7);
+        		g2d.setColor(Color.red);
+        	}
+        	for(Restaurante rest : restaurantes) {
+        		int[] posiciones = pos.get(rest.getNombre());
+        		g2d.drawString(rest.getNombre(), posiciones[0], posiciones[1]);
+        		g2d.setColor(Color.black);
+        	}
+        }
     }
 
     /**

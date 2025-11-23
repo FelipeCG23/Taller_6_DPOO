@@ -36,9 +36,16 @@ public class PanelBotonesAgregar extends JPanel implements ActionListener
 
         // Agrega el botón para crear el restaurante
         // TODO completar
-
+        butNuevo = new JButton("Agregar Nuevo Restaurante");
+        butNuevo.setActionCommand(CREAR);
+        butNuevo.addActionListener(this);
+        this.add(butNuevo);
         // Agrga el boton para cerrar la ventana
         // TODO completar
+        butCerrar = new JButton("Cerrar Ventana");
+        butCerrar.setActionCommand(CERRAR);
+        butCerrar.addActionListener(this);
+        this.add(butCerrar);
     }
 
     @Override

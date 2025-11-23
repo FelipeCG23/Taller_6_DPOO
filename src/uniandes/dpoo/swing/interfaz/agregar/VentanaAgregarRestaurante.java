@@ -37,10 +37,17 @@ public class VentanaAgregarRestaurante extends JFrame
 
         // Agrega el panel donde va a estar el mapa
         // TODO completar
-
+        panelMapa = new PanelMapaAgregar();
+        add(panelMapa, BorderLayout.CENTER);
+        panelMapa.setVisible(true);
         // Agrega en el sur un panel para los detalles del restaurante y para los botones
         // TODO completar
-
+        JPanel pSur = new JPanel();
+        panelDetalles = new PanelEditarRestaurante();
+        panelBotones = new PanelBotonesAgregar(this);
+        pSur.add(panelDetalles, BorderLayout.CENTER);
+        pSur.add(panelBotones, BorderLayout.SOUTH);
+        add(pSur, BorderLayout.SOUTH);
         // Termina de configurar la ventana
         pack( );
         setLocationRelativeTo( null );
@@ -54,6 +61,12 @@ public class VentanaAgregarRestaurante extends JFrame
     public void agregarRestaurante( )
     {
         // TODO completar
+    	String nom = panelDetalles.getNombre();
+    	int cal = panelDetalles.getCalificacion();
+    	boolean vis = panelDetalles.getVisitado();
+    	int[] coord = panelMapa.getCoordenadas();
+    	ventanaPrincipal.agregarRestaurante(nom, cal, coord[0], coord[1], vis);
+    	cerrarVentana();
     }
 
     /**
